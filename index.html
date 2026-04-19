@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist de Preparación — Capítulo 0.2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --bg:        #080e18;
+    --bg2:       #0b1420;
+    --bg3:       #0d1a2a;
+    --border:    #1a3a5c;
+    --accent:    #2a6aaa;
+    --gold:      #a07830;
+    --gold-light:#c8a060;
+    --text:      #c8daf0;
+    --text-dim:  #7a9ab8;
+    --green:     #2a6a3a;
+    --green-bg:  #081408;
+    --red:       #7a1a1a;
+    --red-bg:    #140808;
+    --orange:    #7a4a1a;
+    --orange-bg: #14100a;
+    --purple:    #4a2a7a;
+    --purple-bg: #0d0814;
+    --teal:      #1a5a6a;
+    --teal-bg:   #080e10;
+    --check-done:#2a6a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(160deg, #0a1828 0%, #060e1a 60%, #0a0d14 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '🌊';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5em;
+    opacity: 0.08;
+  }
+
+  .header-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7em;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6em;
+    color: #ddeeff;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .header-sub {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.95em;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75em;
+    color: var(--gold);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #1a2a3a;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-size: 0.85em;
+    color: var(--text-dim);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 40px 60px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 36px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    font-size: 1.4em;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1em;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .section-count {
+    margin-left: auto;
+    font-size: 0.78em;
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+  }
+
+  /* CHECKLIST ITEMS */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--accent); background: var(--bg3); }
+
+  .check-item.done {
+    border-color: var(--check-done);
+    background: #08140a;
+    opacity: 0.75;
+  }
+
+  .check-item.done .item-text { text-decoration: line-through; color: var(--text-dim); }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .check-item.done .checkbox {
+    background: var(--check-done);
+    border-color: var(--check-done);
+    color: #fff;
+  }
+
+  .item-content { flex: 1; }
+
+  .item-text {
+    font-size: 0.95em;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .item-note {
+    font-size: 0.82em;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  .item-tag {
+    display: inline-block;
+    font-size: 0.7em;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-weight: 600;
+  }
+
+  .tag-free    { background: #1a3a1a; color: #88cc88; border: 1px solid #2a5a2a; }
+  .tag-module  { background: #1a2a4a; color: #88aacc; border: 1px solid #2a3a6a; }
+  .tag-create  { background: #3a1a1a; color: #cc8888; border: 1px solid #5a2a2a; }
+  .tag-foundry { background: #2a1a3a; color: #aa88cc; border: 1px solid #3a2a5a; }
+  .tag-optional{ background: #2a2a1a; color: #cccc88; border: 1px solid #4a4a2a; }
+
+  /* CATEGORY VARIANTS */
+  .section.mapas .section-header { border-color: #1a4a6a; }
+  .section.mapas .section-title  { color: #88ccff; }
+  .section.mapas .check-item     { border-color: #1a2a3a; }
+  .section.mapas .check-item:hover { border-color: #2a6aaa; }
+  .section.mapas .checkbox       { border-color: #2a6aaa; }
+  .section.mapas .check-item.done { border-color: #1a4a6a; }
+
+  .section.tokens .section-header { border-color: #3a2a1a; }
+  .section.tokens .section-title  { color: #ffcc88; }
+  .section.tokens .check-item     { border-color: #2a1a0a; }
+  .section.tokens .check-item:hover { border-color: #8a5a2a; }
+  .section.tokens .checkbox       { border-color: #8a5a2a; }
+
+  .section.objetos .section-header { border-color: #1a3a2a; }
+  .section.objetos .section-title  { color: #88ffbb; }
+  .section.objetos .check-item     { border-color: #0a2a1a; }
+  .section.objetos .check-item:hover { border-color: #2a8a5a; }
+  .section.objetos .checkbox       { border-color: #2a8a5a; }
+
+  .section.handouts .section-header { border-color: #3a1a3a; }
+  .section.handouts .section-title  { color: #ffaaff; }
+  .section.handouts .check-item     { border-color: #2a0a2a; }
+  .section.handouts .check-item:hover { border-color: #8a3a8a; }
+  .section.handouts .checkbox       { border-color: #8a3a8a; }
+
+  .section.foundry .section-header { border-color: #2a3a1a; }
+  .section.foundry .section-title  { color: #ccff88; }
+  .section.foundry .check-item     { border-color: #1a2a0a; }
+  .section.foundry .check-item:hover { border-color: #5a8a2a; }
+  .section.foundry .checkbox       { border-color: #5a8a2a; }
+
+  .section.dm .section-header { border-color: #3a2a1a; }
+  .section.dm .section-title  { color: #ffaa66; }
+  .section.dm .check-item     { border-color: #2a1a0a; }
+  .section.dm .check-item:hover { border-color: #aa6a2a; }
+  .section.dm .checkbox       { border-color: #aa6a2a; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--bg3);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 0.9em;
+    color: var(--text-dim);
+  }
+
+  .callout strong { color: var(--text); }
+
+  .callout.tip    { border-color: var(--gold); }
+  .callout.warn   { border-color: #aa4a00; background: #140d08; }
+  .callout.info   { border-color: #2a6aaa; background: #080e18; }
+
+  /* MAP CARD */
+  .map-card {
+    background: var(--bg2);
+    border: 1px solid #1a3a5c;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 8px;
+  }
+
+  .map-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    color: #88ccff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .map-card-body {
+    font-size: 0.88em;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .map-card-body strong { color: var(--text); }
+
+  .map-source {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.8em;
+    padding: 2px 10px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+
+  .src-free    { background: #0a1a0a; color: #88cc88; border-color: #2a5a2a; }
+  .src-create  { background: #1a0a0a; color: #cc8888; border-color: #5a2a2a; }
+  .src-module  { background: #0a0a1a; color: #8888cc; border-color: #2a2a5a; }
+
+  /* RESET BUTTON */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 0.72em;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    margin-left: auto;
+  }
+
+  .reset-btn:hover { border-color: var(--red); color: #cc8888; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+    opacity: 0.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.85em;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .header, .main { padding-left: 20px; padding-right: 20px; }
+    .progress-wrap { padding-left: 20px; padding-right: 20px; }
+    .header h1 { font-size: 1.2em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Ecos del Apocalipsis · El Pacto Roto</div>
+  <h1>🌊 Checklist de Preparación<br>Capítulo 0.2 — El Eco de la Tormenta</h1>
+  <div class="header-sub">Sesión privada con el nuevo jugador · Foundry VTT</div>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progreso</span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 0</span>
+  <button class="reset-btn" onclick="resetAll()">↺ Reiniciar</button>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 1: MAPAS
+  ═══════════════════════════════════════════ -->
+  <div class="section mapas">
+    <div class="section-header">
+      <span class="section-icon">🗺️</span>
+      <span class="section-title">Mapas — Escenas en Foundry</span>
+      <span class="section-count" id="count-mapas"></span>
+    </div>
+
+    <p style="font-size:0.88em;color:var(--text-dim);margin-bottom:14px;font-style:italic">Esta sesión usa solo 3 escenas. Son simples — la historia pesa más que el mapa. Ninguna necesita grid de combate elaborado.</p>
+
+    <!-- MAPA 1 -->
+    <div class="map-card">
+      <div class="map-card-title">📍 Escena 1 · Orilla del Río Neverwinter</div>
+      <div class="map-card-body">
+        La escena principal. Aquí ocurren las Escenas 1, 2 y 3 del capítulo: el arrastre, el hombre del río, y el ojo bajo el agua.<br><br>
+        <strong>Qué buscar:</strong> Un mapa de orilla de río de noche, con roca saliente, barro y árboles. Tono oscuro, lluvioso.<br><br>
+        <strong>Dónde encontrarlo gratis:</strong>
+        <ul style="margin:6px 0 0 16px;font-size:0.9em">
+          <li>Busca <em>"river bank battle map night"</em> en <strong>Forgotten Adventures</strong> (forgottenadventures.net) — tienen varios gratuitos</li>
+          <li>Busca <em>"riverbank rain map"</em> en <strong>r/battlemaps</strong> en Reddit</li>
+          <li>Busca en <strong>Donjon</strong> (donjon.bin.sh) → Random Dungeon para generar algo rápido si no encuentras</li>
+        </ul>
+        <br>
+        <strong>Alternativa rápida:</strong> Usa el mapa de "río" que viene incluido en el módulo de Lost Mine of Phandelver si ya lo tienes importado en Foundry. El contexto visual es suficiente.<br><br>
+        <strong>Configuración en Foundry:</strong> Sin grid visible o grid muy tenue. Visión activada. Luz ambiental muy baja (luna parcial, tormenta pasando). Añade sonido ambiental de lluvia que se va apagando.
+        <br><span class="map-source src-free">Gratis — Forgotten Adventures / Reddit</span>
+        <span class="map-source src-module">O incluido en módulo LMoP</span>
+      </div>
+    </div>
+
+    <!-- MAPA 2 -->
+    <div class="map-card">
+      <div class="map-card-title">📍 Escena 2 · Camino a Phandalin (Escena 4)</div>
+      <div class="map-card-body">
+        Para la caminata solitaria hacia el sur. No necesita ser elaborado — es una escena de transición con tiradas opcionales.<br><br>
+        <strong>Opción A (recomendada):</strong> No uses mapa. Narra en texto y usa una imagen de ambiente (un camino de tierra al amanecer) como handout visual. Mucho más rápido y funciona igual de bien para un jugador solo.<br><br>
+        <strong>Opción B:</strong> Reutiliza el mapa del Camino de Triboar del Prólogo si ya lo tienes creado. Es el mismo camino, solo que más al sur y de día.<br><br>
+        <strong>Configuración en Foundry:</strong> Si la usas, sin tokens de enemigos. Solo el token del jugador. Luz plena (amanecer). Sin combate.
+        <br><span class="map-source src-free">Reutilizar mapa existente del Prólogo</span>
+      </div>
+    </div>
+
+    <!-- MAPA 3 -->
+    <div class="map-card">
+      <div class="map-card-title">📍 Escena 3 · Plaza de Phandalin (Escena 5 — Reunión)</div>
+      <div class="map-card-body">
+        La llegada. Este mapa lo comparte con el grupo principal — es la misma escena donde termina el Capítulo 0.5.<br><br>
+        <strong>Lo más probable:</strong> Ya tienes este mapa si preparaste el Cap. 0.5. Usa el mismo. El nuevo jugador entra desde el borde oeste del mapa cuando el grupo principal ya está en la plaza.<br><br>
+        <strong>Si no lo tienes:</strong> Busca <em>"Phandalin town map Foundry"</em> — hay versiones gratuitas listas para importar en el módulo oficial de LMoP de Foundry.<br><br>
+        <strong>Configuración en Foundry:</strong> Luz de mañana. Tokens de Redbrands visibles en el callejón (sin moverse todavía). Token del nuevo personaje entra desde el oeste al inicio de la escena.
+        <br><span class="map-source src-module">Incluido en módulo LMoP</span>
+      </div>
+    </div>
+
+    <ul class="checklist" data-section="mapas">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Mapa de orilla de río descargado e importado en Foundry <span class="item-tag tag-free">Gratis</span></div>
+          <div class="item-note">forgottenadventures.net → buscar "riverbank night" · O usar el río de LMoP como alternativa</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Configurar luz ambiental en el mapa del río (muy oscuro, lluvia apagándose)</div>
+          <div class="item-note">Foundry: Escena → Configuración de luz ambiental → Darkness: 0.8 aproximado</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Sonido ambiental de lluvia/río añadido a la escena del río <span class="item-tag tag-optional">Opcional</span></div>
+          <div class="item-note">Foundry Playlist con lluvia en loop, volumen bajo. Para en la Escena 3 (amanecer).</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Mapa de Phandalin listo y accesible (mismo del Cap. 0.5)</div>
+          <div class="item-note">Si ya lo tienes del Capítulo 0.5, no hace falta hacer nada nuevo</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Punto de entrada del nuevo PJ marcado en el mapa de Phandalin (borde oeste) <span class="item-tag tag-foundry">Foundry</span></div>
+          <div class="item-note">Nota de escena o marcador para recordar dónde aparece el nuevo personaje</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 2: TOKENS Y MONSTRUOS
+  ═══════════════════════════════════════════ -->
+  <div class="section tokens">
+    <div class="section-header">
+      <span class="section-icon">🎭</span>
+      <span class="section-title">Tokens y Monstruos</span>
+      <span class="section-count" id="count-tokens"></span>
+    </div>
+
+    <div class="callout info">
+      <strong>Nota importante:</strong> Este capítulo no tiene combate. Los únicos tokens que necesitas son el PJ nuevo, el hombre del río (PNJ), y el efecto del ojo (sin token — se narra). Sin monstruos activos.
+    </div>
+
+    <ul class="checklist" data-section="tokens">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Token del nuevo personaje creado en Foundry</div>
+          <div class="item-note">Crea el actor con sus estadísticas de nivel 1 antes de la sesión. Si el jugador no terminó su hoja, haz un placeholder.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Token del Hombre del Río (PNJ moribundo) <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">Crea un NPC simple: Humano, 1 PG (ya está muriendo). Token: cualquier imagen de humano con ropa oscura/mojada. Puedes usar "Commoner" del SRD y cambiar el nombre.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Estado "Moribundo" aplicado al token del Hombre del Río desde el inicio</div>
+          <div class="item-note">Foundry: click derecho sobre el token → Effects → añadir "Unconscious" o el estado de tu módulo de condiciones</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Tokens de Redbrands en Phandalin (para la escena de reunión) <span class="item-tag tag-module">Módulo</span></div>
+          <div class="item-note">Si tienes LMoP importado, ya existen. Solo colócalos en el callejón visible pero sin iniciar combate.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">NO hace falta token para el ojo del río — se narra solamente <span class="item-tag tag-optional">Nota</span></div>
+          <div class="item-note">Si quieres un efecto visual, puedes usar una tile de imagen de ojo azul semitransparente en el agua del mapa, visible solo unos segundos.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 3: OBJETOS
+  ═══════════════════════════════════════════ -->
+  <div class="section objetos">
+    <div class="section-header">
+      <span class="section-icon">📦</span>
+      <span class="section-title">Objetos — Items en Foundry</span>
+      <span class="section-count" id="count-objetos"></span>
+    </div>
+
+    <ul class="checklist" data-section="objetos">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Crear item: <strong>Cristal Azul Elemental</strong> (Fragmento de Sello) <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">Tipo: Equipamiento / Wondrous Item. Descripción: "Frío al tacto sin razón aparente. Pulsa con energía de Conjuración y Evocación entrelazadas. Reacciona a la presencia de objetos elementales." Peso: 1 lb. Precio: 0 (no vender).</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Añadir imagen al item del Cristal Azul <span class="item-tag tag-optional">Opcional</span></div>
+          <div class="item-note">Busca "blue crystal gem" en Game-icons.net (gratis, SVG). O usa cualquier gema azul del compendio de iconos de dnd5e.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Crear item: <strong>Cofre de Madera Negra</strong> (contenedor) <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">Tipo: Equipamiento. Descripción: "Madera negra sellada con cera azul. Encontrado en la orilla del río junto a un hombre moribundo." Contiene: Cristal Azul + Mapa disuelto + 25 po.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Añadir 25 po al inventario del PJ al abrir el cofre</div>
+          <div class="item-note">Recuerda añadirlo en el momento de juego, no antes — para que el jugador lo descubra en mesa.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Crear item: <strong>Símbolo del Triángulo Invertido</strong> (collar del hombre del río) <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">Tipo: Equipamiento. Descripción: "Un triángulo invertido de metal oscuro con una ola en su interior. Brilla con una luz tenue y enfermiza." El PJ puede quedárselo si estabiliza al hombre o si muere. No tiene propiedades mecánicas todavía.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 4: HANDOUTS
+  ═══════════════════════════════════════════ -->
+  <div class="section handouts">
+    <div class="section-header">
+      <span class="section-icon">📜</span>
+      <span class="section-title">Handouts — Journales para el Jugador</span>
+      <span class="section-count" id="count-handouts"></span>
+    </div>
+
+    <div class="callout tip">
+      <strong>Tip:</strong> Los handouts en Foundry van en <em>Journal Entries</em>. Crea una carpeta llamada <strong>"Handouts — Cap. 0.2"</strong> y pon todo ahí. Comparte cada uno con el jugador en el momento exacto de la sesión, no antes.
+    </div>
+
+    <ul class="checklist" data-section="handouts">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Handout 1: <strong>El Mapa Disuelto</strong> — imagen + texto <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">
+            Crea un Journal Entry con una imagen de mapa dañado por agua (busca "damaged old map texture" en Google Images para usar de fondo en un editor simple). Encima, escribe a mano o en fuente cursiva:<br>
+            <em>"...Camino de Triboar... [ilegible]... Phandalin... el nodo bebe de todos los puntos. Sur primero."</em><br>
+            Si no quieres hacer imagen: solo texto en el journal con la nota en itálica, describiendo el estado físico del mapa.
+          </div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Handout 2: <strong>Las Últimas Palabras</strong> — lo que dijo el hombre del río <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">
+            Journal Entry con el texto exacto del diálogo en itálica:<br>
+            <em>"El sello... el agua hirvió por dentro... Olhydra... Llevan semanas debilitándolo... alguien en el sur coordina todo... Toma el cofre... llévalo lejos... Oh. Ya está aquí."</em><br>
+            Útil para que el jugador tenga referencia exacta al hablar con el grupo.
+          </div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Handout 3: <strong>El Símbolo del Triángulo</strong> — imagen del símbolo <span class="item-tag tag-create">Crear</span></div>
+          <div class="item-note">
+            Una imagen simple: triángulo invertido (punta hacia abajo) con una ola ondulada en su interior, sobre fondo negro. Puedes dibujarlo en 5 minutos en cualquier editor básico (Paint, Canva, etc.) o buscar "water triangle symbol DnD" en Pinterest. Este mismo símbolo aparecerá más adelante en la campaña ligado a Olhydra — el jugador lo va a reconocer.
+          </div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Handout 4: <strong>Resumen de lo que sabe el nuevo PJ</strong> — solo para el jugador, no compartir en mesa <span class="item-tag tag-foundry">Foundry</span></div>
+          <div class="item-note">
+            Crea un Journal Entry marcado como privado (visible solo para el jugador). Incluye la sección "Lo que sabes / Lo que no sabes" del Capítulo 0.2. Esto le ayuda a saber qué información puede revelar al grupo y cuándo.
+          </div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Carpeta de handouts creada en Foundry: <em>"Handouts — Cap. 0.2"</em> <span class="item-tag tag-foundry">Foundry</span></div>
+          <div class="item-note">Journals → Nueva Carpeta. Mantén los handouts agrupados para no perderlos durante la sesión.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 5: CONFIGURACIÓN FOUNDRY
+  ═══════════════════════════════════════════ -->
+  <div class="section foundry">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <span class="section-title">Configuración Foundry VTT</span>
+      <span class="section-count" id="count-foundry"></span>
+    </div>
+
+    <ul class="checklist" data-section="foundry">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Crear escena del río como escena activa de arranque</div>
+          <div class="item-note">Foundry: click derecho en la escena → "Activar Escena". El jugador entra directamente ahí al conectarse.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Configurar permisos del nuevo jugador en Foundry</div>
+          <div class="item-note">Settings → Manage Players → asegúrate de que tiene rol de "Player" y acceso a su personaje como "Owner".</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Macros de tiradas preparadas para la sesión <span class="item-tag tag-optional">Opcional</span></div>
+          <div class="item-note">Útil tener en la hotbar: Atletismo, Constitución, Medicina, Percepción, Arcana. El jugador las usa frecuentemente.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Ocultar tokens del grupo principal durante la sesión privada</div>
+          <div class="item-note">Si usas el mismo mundo, asegúrate de que los tokens del grupo principal no sean visibles en las escenas del Cap. 0.2 para no romper la ilusión.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Playlist de música preparada para la sesión <span class="item-tag tag-optional">Opcional</span></div>
+          <div class="item-note">
+            Sugerencia de tracks:<br>
+            · Escenas 1–3 (río, tormenta): algo tenso y acuático<br>
+            · Escena 4 (camino): silencio o ambiental suave de bosque mañanero<br>
+            · Escena 5 (Phandalin): la música del grupo principal, para unificar el tono
+          </div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Acceso al Compendio de reglas para Agotamiento preparado</div>
+          <div class="item-note">Si el PJ falla la tirada de Constitución al caer al río, necesitarás aplicar el nivel 1 de Agotamiento rápidamente.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════════════════════════════════════
+       SECCIÓN 6: PREPARACIÓN DEL DM
+  ═══════════════════════════════════════════ -->
+  <div class="section dm">
+    <div class="section-header">
+      <span class="section-icon">📖</span>
+      <span class="section-title">Preparación del DM — Antes de la Sesión</span>
+      <span class="section-count" id="count-dm"></span>
+    </div>
+
+    <ul class="checklist" data-section="dm">
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Leer el Capítulo 0.2 completo una vez antes de la sesión</div>
+          <div class="item-note">Especialmente el texto en voz alta de las 5 escenas. Léelo en voz alta solo para practicar el ritmo.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Decidir qué hace Lessa en el Capítulo 0.5 (opción A, B o C) para que la reunión sea coherente</div>
+          <div class="item-note">Si Lessa llega antes a Phandalin (opción C), puede ser quien introduce al nuevo PJ al grupo en la plaza. Decide esto antes.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Saber exactamente qué sabe el grupo principal cuando se reúnan</div>
+          <div class="item-note">Repasa qué pistas cogieron en el Prólogo: ¿resolvieron el puzzle solos o con ayuda? ¿Leyeron la inscripción final? ¿Alguien tiró Religión CD 16? Eso cambia cuánto saben sobre los Profundos Elementales.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Preparar la pregunta de arranque para el nuevo jugador</div>
+          <div class="item-note"><em>"¿A dónde iba tu personaje antes de que la tormenta lo detuviera?"</em> — ten esta pregunta lista para los primeros 5 minutos. Define el trasfondo en juego.</div>
+        </div>
+      </li>
+      <li class="check-item" onclick="toggle(this)">
+        <div class="checkbox"></div>
+        <div class="item-content">
+          <div class="item-text">Acordar con el nuevo jugador el horario de la sesión privada (antes de la sesión grupal)</div>
+          <div class="item-note">45–60 minutos es suficiente. No necesita ser el mismo día que el grupo principal — puede ser días antes.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- RESUMEN FINAL -->
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-top:32px">
+    <div style="font-family:'Cinzel',serif;font-size:0.85em;color:var(--gold-light);letter-spacing:1px;margin-bottom:12px">⚡ RESUMEN RÁPIDO — LO MÍNIMO PARA JUGAR</div>
+    <div style="font-size:0.9em;color:var(--text-dim);line-height:1.8">
+      Si tienes poco tiempo, esto es lo que <strong style="color:var(--text)">absolutamente necesitas</strong> antes de la sesión:<br>
+      <span style="color:#88ccff">🗺️</span> Un mapa de orilla de río (o imagen de ambiente)&emsp;
+      <span style="color:#ffcc88">🎭</span> Token del nuevo PJ + token del Hombre del Río<br>
+      <span style="color:#88ffbb">📦</span> Item del Cristal Azul creado en Foundry&emsp;
+      <span style="color:#ffaaff">📜</span> Handout del Mapa Disuelto + Handout de las Últimas Palabras<br>
+      <span style="color:#ccff88">⚙️</span> Permisos del jugador configurados&emsp;
+      <span style="color:#ffaa66">📖</span> Saber qué descubrió el grupo principal en el Prólogo
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  🌊 Capítulo 0.2 — El Eco de la Tormenta · Ecos del Apocalipsis: El Pacto Roto<br>
+  <em>El Fuego dejó testigos. Ahora, el Agua también los tiene.</em>
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('done');
+    const cb = el.querySelector('.checkbox');
+    cb.textContent = el.classList.contains('done') ? '✓' : '';
+    updateProgress();
+    saveSt();
+  }
+
+  function updateProgress() {
+    const all  = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done');
+    const pct  = all.length ? (done.length / all.length * 100) : 0;
+    document.getElementById('progressFill').style.width  = pct + '%';
+    document.getElementById('progressCount').textContent = done.length + ' / ' + all.length;
+
+    // section counts
+    document.querySelectorAll('.checklist[data-section]').forEach(list => {
+      const sec   = list.dataset.section;
+      const items = list.querySelectorAll('.check-item');
+      const comp  = list.querySelectorAll('.check-item.done');
+      const el    = document.getElementById('count-' + sec);
+      if (el) el.textContent = comp.length + ' / ' + items.length;
+    });
+  }
+
+  function saveSt() {
+    const states = [];
+    document.querySelectorAll('.check-item').forEach((el, i) => {
+      states[i] = el.classList.contains('done');
+    });
+    try { localStorage.setItem('checklist_02', JSON.stringify(states)); } catch(e) {}
+  }
+
+  function loadSt() {
+    try {
+      const s = JSON.parse(localStorage.getItem('checklist_02') || '[]');
+      document.querySelectorAll('.check-item').forEach((el, i) => {
+        if (s[i]) {
+          el.classList.add('done');
+          el.querySelector('.checkbox').textContent = '✓';
+        }
+      });
+    } catch(e) {}
+  }
+
+  function resetAll() {
+    if (!confirm('¿Reiniciar todos los ítems?')) return;
+    document.querySelectorAll('.check-item').forEach(el => {
+      el.classList.remove('done');
+      el.querySelector('.checkbox').textContent = '';
+    });
+    try { localStorage.removeItem('checklist_02'); } catch(e) {}
+    updateProgress();
+  }
+
+  loadSt();
+  updateProgress();
+</script>
+</body>
+</html>
